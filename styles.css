@@ -1,0 +1,27 @@
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.menu-grid button {
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.menu-grid button:hover {
+  background: #1d4ed8;
+}
+
+.bot-message {
+  background: #f1f5f9;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}

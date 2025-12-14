@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cruffin Premium | The Art of Taste</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                cream: '#F9F7F2',
+                beige: '#E6DCC3',
+                gold: '#C5A059',
+                dark: '#1A1A1A',
+                charcoal: '#2C2C2C',
+                brown: '#5D4037',
+              }
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'serif'],
+              sans: ['"Montserrat"', 'sans-serif'],
+            },
+            animation: {
+                'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                'slide-in': 'slideIn 0.3s ease-out forwards',
+            },
+            keyframes: {
+                fadeInUp: {
+                    '0%': { opacity: '0', transform: 'translateY(20px)' },
+                    '100%': { opacity: '1', transform: 'translateY(0)' },
+                },
+                slideIn: {
+                    '0%': { opacity: '0', transform: 'translateX(10px)' },
+                    '100%': { opacity: '1', transform: 'translateX(0)' },
+                }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      
+      /* Premium Custom Scrollbar */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #F9F7F2; }
+      ::-webkit-scrollbar-thumb { background: #E6DCC3; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+      
+      /* Chatbot specific scrollbar */
+      #chat-messages::-webkit-scrollbar { width: 4px; }
+      #chat-messages::-webkit-scrollbar-thumb { background: #E6DCC3; }
+
+      /* Hide scrollbar for quick options */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Typing indicator cursor */
+      .typing-cursor::after {
+        content: '';
+        display: inline-block;
+        width: 3px;
+        height: 12px;
+        background-color: currentColor;
+        margin-left: 3px;
+        vertical-align: middle;
+        animation: blink 1s step-start infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      /* Mobile menu transition */
+      #mobile-menu {
+          transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Glassmorphism utility */
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      
+      /* Smooth fade for images */
+      .img-fade-in {
+        animation: fadeIn 1s ease-in-out;
+      }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+      /* Chat Bubble Visibility Enforcement */
+      .chat-bubble-user {
+          background-color: #C5A059 !important;
+          color: white !important;
+          border-bottom-right-radius: 0 !important;
+      }
+      .chat-bubble-model {
+          background-color: #FFFFFF !important;
+          color: #2C2C2C !important;
+          border: 1px solid rgba(197, 160, 89, 0.2) !important;
+          border-bottom-left-radius: 0 !important;
+      }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-dark antialiased font-sans overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 bg-transparent border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex flex-col items-start group relative z-50">
+                <span id="logo-text" class="font-serif text-2xl tracking-widest font-bold transition-colors text-brand-dark">CRUFFIN</span>
+                <span id="logo-sub" class="text-[0.65rem] tracking-[0.3em] uppercase transition-colors text-brand-gold font-medium">Premium</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#about" class="nav-link text-brand-charcoal text-[0.7rem] uppercase tracking-[0.2em] font-medium hover:text-brand-gold transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-px after:bg-brand-gold after:transition-all hover:after:w-full">About</a>
+                <a href="#services" class="nav-link text-brand-charcoal text-[0.7rem] uppercase tracking-[0.2em] font-medium hover:text-brand-gold transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-px after:bg-brand-gold after:transition-all hover:after:w-full">Offerings</a>
+                <a href="#values" class="nav-link text-brand-charcoal text-[0.7rem] uppercase tracking-[0.2em] font-medium hover:text-brand-gold transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-px after:bg-brand-gold after:transition-all hover:after:w-full">Philosophy</a>
+                <a href="#gallery" class="nav-link text-brand-charcoal text-[0.7rem] uppercase tracking-[0.2em] font-medium hover:text-brand-gold transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-px after:bg-brand-gold after:transition-all hover:after:w-full">Gallery</a>
+                <a href="#contact" class="px-7 py-2.5 bg-brand-dark text-white text-[0.7rem] uppercase tracking-[0.2em] hover:bg-brand-gold transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg hover:shadow-brand-gold/30">Inquire</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-brand-dark p-2 hover:text-brand-gold transition-colors z-50">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-cream/95 backdrop-blur-md z-40 flex flex-col items-center justify-center gap-8 translate-x-full md:hidden">
+            <button id="mobile-menu-close" class="absolute top-6 right-6 text-brand-dark p-4 hover:text-brand-gold transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 18 12"/></svg>
+            </button>
+            <a href="#about" class="mobile-link font-serif text-4xl text-brand-dark hover:text-brand-gold transition-colors">About</a>
+            <a href="#services" class="mobile-link font-serif text-4xl text-brand-dark hover:text-brand-gold transition-colors">Offerings</a>
+            <a href="#values" class="mobile-link font-serif text-4xl text-brand-dark hover:text-brand-gold transition-colors">Philosophy</a>
+            <a href="#gallery" class="mobile-link font-serif text-4xl text-brand-dark hover:text-brand-gold transition-colors">Gallery</a>
+            <a href="#contact" class="mobile-link font-serif text-4xl text-brand-dark hover:text-brand-gold transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-brand-cream">
+        <div class="absolute inset-0 w-full h-full">
+            <!-- Hero Image: Dark moody pastries -->
+            <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?q=80&w=2070&auto=format&fit=crop" alt="Artisan Pastries" class="w-full h-full object-cover opacity-35 filter sepia-[.15]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-cream via-transparent to-brand-cream/20"></div>
+        </div>
+        
+        <div class="absolute top-1/3 left-1/4 w-96 h-96 bg-brand-beige/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-brand-gold/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center">
+            <span class="block text-brand-gold text-xs font-bold tracking-[0.4em] uppercase mb-6 animate-fade-in-up">Est. 2024</span>
+            <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl text-brand-dark leading-[0.9] mb-8 drop-shadow-sm animate-fade-in-up" style="animation-delay: 0.1s;">
+                Redefining <br/> <span class="italic text-brand-gold font-light">Indulgence</span>
+            </h1>
+            <p class="text-brand-dark/80 text-lg md:text-xl font-light max-w-xl mb-12 leading-relaxed animate-fade-in-up" style="animation-delay: 0.2s;">
+                Where French tradition meets modern innovation. Experience the art of the Cruffin.
+            </p>
+            <a href="#about" class="group flex flex-col items-center gap-3 text-[0.65rem] uppercase tracking-[0.3em] font-bold text-brand-dark hover:text-brand-gold transition-colors animate-fade-in-up" style="animation-delay: 0.3s;">
+                Discover More
+                <span class="p-3 border border-brand-charcoal/20 rounded-full group-hover:border-brand-gold group-hover:bg-brand-gold group-hover:text-white transition-all duration-300 bg-white/40 backdrop-blur-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-brand-cream relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
+            <div class="relative group">
+                <div class="absolute -top-6 -left-6 w-full h-full border border-brand-gold/30 transition-transform duration-700 group-hover:translate-x-3 group-hover:translate-y-3"></div>
+                <div class="relative overflow-hidden aspect-[3/4] shadow-2xl">
+                    <!-- Updated About Image: Assorted Cute Muffins/Pastries -->
+                    <img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75?q=80&w=2000&auto=format&fit=crop" alt="Assorted Cute Muffins and Pastries" class="w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105" />
+                </div>
+            </div>
+            <div>
+                <h2 class="text-brand-gold text-[0.65rem] font-bold tracking-[0.3em] uppercase mb-6 flex items-center gap-3">
+                    <span class="w-8 h-px bg-brand-gold"></span> Our Heritage
+                </h2>
+                <h3 class="font-serif text-5xl md:text-6xl text-brand-dark mb-8 leading-[1.1]">
+                    More than just a pastry. <br/> It's an <span class="italic text-brand-brown">experience.</span>
+                </h3>
+                <p class="text-brand-charcoal/70 leading-loose mb-6 font-light text-justify">
+                    Cruffin Premium began with a simple question: What happens when you combine the delicate, flaky layers of a French croissant with the satisfying structure of a muffin?
+                </p>
+                <p class="text-brand-charcoal/70 leading-loose mb-10 font-light text-justify">
+                    The result is a culinary masterpiece. We source only the finest AOP Isigny butter from Normandy and sustainable vanilla from Madagascar. Every fold, every bake, and every garnish is executed with obsessive attention to detail.
+                </p>
+                <div class="flex gap-16 border-t border-brand-beige/50 pt-10">
+                    <div>
+                        <span class="block font-serif text-5xl text-brand-gold mb-2">24h</span>
+                        <span class="text-[0.6rem] uppercase tracking-[0.2em] text-brand-charcoal/60 font-bold">Proofing Time</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-5xl text-brand-gold mb-2">100%</span>
+                        <span class="text-[0.6rem] uppercase tracking-[0.2em] text-brand-charcoal/60 font-bold">Handmade</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-5xl text-brand-gold mb-2">27</span>
+                        <span class="text-[0.6rem] uppercase tracking-[0.2em] text-brand-charcoal/60 font-bold">Layers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 bg-brand-dark text-brand-cream relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-brand-gold text-[0.65rem] font-bold tracking-[0.3em] uppercase mb-4">Our Offerings</h2>
+                <h3 class="font-serif text-5xl md:text-6xl mb-6">Curated for Excellence</h3>
+                <div class="w-20 h-px bg-brand-gold mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white/5 p-12 group hover:bg-brand-brown/10 transition-all duration-500 border border-white/5 hover:border-brand-gold/40 backdrop-blur-sm">
+                    <div class="transition-transform duration-500 group-hover:-translate-y-2">
+                        <svg class="w-10 h-10 text-brand-gold mb-6 opacity-80 group-hover:opacity-100 transition-opacity" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <h4 class="font-serif text-3xl mb-4 text-brand-cream">Signature Cruffins</h4>
+                        <p class="text-white/60 font-light leading-relaxed text-sm">Our flagship creation. Flaky, buttery croissant dough baked in muffin tins, filled with artisanal crèmes and ganaches.</p>
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="bg-white/5 p-12 group hover:bg-brand-brown/10 transition-all duration-500 border border-white/5 hover:border-brand-gold/40 backdrop-blur-sm">
+                    <div class="transition-transform duration-500 group-hover:-translate-y-2">
+                         <svg class="w-10 h-10 text-brand-gold mb-6 opacity-80 group-hover:opacity-100 transition-opacity" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
+                        <h4 class="font-serif text-3xl mb-4 text-brand-cream">Coffee Pairing</h4>
+                        <p class="text-white/60 font-light leading-relaxed text-sm">Curated single-origin beans roasted specifically to complement the rich butter notes of our pastries.</p>
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="bg-white/5 p-12 group hover:bg-brand-brown/10 transition-all duration-500 border border-white/5 hover:border-brand-gold/40 backdrop-blur-sm">
+                    <div class="transition-transform duration-500 group-hover:-translate-y-2">
+                        <svg class="w-10 h-10 text-brand-gold mb-6 opacity-80 group-hover:opacity-100 transition-opacity" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+                        <h4 class="font-serif text-3xl mb-4 text-brand-cream">Luxury Gifting</h4>
+                        <p class="text-white/60 font-light leading-relaxed text-sm">Bespoke packaging for corporate gifts, weddings, and special occasions. The ultimate statement of taste.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section id="values" class="py-32 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="order-2 md:order-1 space-y-16">
+                    <div class="flex gap-8 group">
+                        <div class="flex-shrink-0 mt-1 p-3 rounded-full bg-brand-beige/20 group-hover:bg-brand-gold/10 transition-colors">
+                            <svg class="w-8 h-8 text-brand-gold" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-2xl mb-2 text-brand-dark">Uncompromising Quality</h4>
+                            <p class="text-brand-charcoal/70 font-light text-sm leading-relaxed">We refuse to cut corners. If an ingredient isn't the absolute best available, we won't use it.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 group">
+                        <div class="flex-shrink-0 mt-1 p-3 rounded-full bg-brand-beige/20 group-hover:bg-brand-gold/10 transition-colors">
+                             <svg class="w-8 h-8 text-brand-gold" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-2xl mb-2 text-brand-dark">Customer Obsession</h4>
+                            <p class="text-brand-charcoal/70 font-light text-sm leading-relaxed">Every interaction with Cruffin Premium is designed to make you feel valued and indulged.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 group">
+                         <div class="flex-shrink-0 mt-1 p-3 rounded-full bg-brand-beige/20 group-hover:bg-brand-gold/10 transition-colors">
+                            <svg class="w-8 h-8 text-brand-gold" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-2xl mb-2 text-brand-dark">Modern Craftsmanship</h4>
+                            <p class="text-brand-charcoal/70 font-light text-sm leading-relaxed">Respecting old-world techniques while embracing contemporary flavor profiles and aesthetics.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 relative">
+                    <div class="aspect-[3/4] overflow-hidden bg-brand-beige/50 shadow-2xl relative z-10">
+                        <!-- Updated Values Image: Pastry Layers Texture -->
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=2000&auto=format&fit=crop" alt="Pastry Layers Texture" class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000 opacity-90" />
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 bg-white p-10 shadow-xl max-w-xs hidden md:block z-20 border border-brand-beige/30">
+                        <p class="font-serif italic text-brand-dark text-xl leading-snug">"Perfection is not an act, but a habit."</p>
+                    </div>
+                    <div class="absolute top-10 right-10 w-20 h-20 border-t-2 border-r-2 border-brand-gold/50 z-20"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 mb-16 flex flex-col md:flex-row justify-between items-end gap-6">
+            <div>
+                <h2 class="text-brand-gold text-[0.65rem] font-bold tracking-[0.3em] uppercase mb-4">Visual Diary</h2>
+                <h3 class="font-serif text-5xl md:text-6xl text-brand-dark">The Collection</h3>
+            </div>
+            <a href="#contact" class="hidden md:block text-[0.65rem] uppercase tracking-[0.2em] font-bold text-brand-dark hover:text-brand-gold border-b border-brand-dark hover:border-brand-gold pb-1 transition-colors">Follow on Instagram</a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 px-4 md:px-0">
+            <div class="md:col-span-1 h-96 md:h-[600px] overflow-hidden group relative">
+                <!-- Gallery 1: Delicious Cupcake/Muffin -->
+                <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Lemon Cruffin" />
+                <div class="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                    <span class="text-white font-serif italic text-3xl tracking-wide transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Lemon Meringue</span>
+                </div>
+            </div>
+            <div class="md:col-span-1 h-96 md:h-[600px] overflow-hidden group relative">
+                <div class="grid grid-rows-2 gap-6 h-full">
+                    <div class="h-full overflow-hidden relative group-inner">
+                        <!-- Gallery 2: Cute Pastry Box -->
+                        <img src="https://images.unsplash.com/photo-1579306194872-64d3b7bac4c2?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Classic Cruffin" />
+                    </div>
+                    <div class="h-full overflow-hidden relative group-inner">
+                        <!-- Gallery 3: Latte Art & Pastry -->
+                        <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Coffee Pairing" />
+                    </div>
+                </div>
+            </div>
+            <div class="md:col-span-1 h-96 md:h-[600px] overflow-hidden group relative">
+                <!-- Gallery 4: Chocolate Danish/Muffin -->
+                <img src="https://images.unsplash.com/photo-1626803775151-61d756612f97?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Chocolate Pastry" />
+                <div class="absolute inset-0 bg-brand-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                    <span class="text-white font-serif italic text-3xl tracking-wide transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Dark Chocolate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 bg-brand-cream relative">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+        <div class="max-w-4xl mx-auto px-6 bg-white shadow-2xl p-10 md:p-20 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-brand-gold"></div>
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-5xl text-brand-dark mb-4">Begin Your Journey</h2>
+                <p class="text-brand-charcoal/60 font-light">Whether for a private event or a corporate gift, we are here to serve you.</p>
+            </div>
+            <form class="space-y-10" onsubmit="event.preventDefault(); alert('Thank you for your inquiry. Our concierge will be in touch shortly.');">
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="space-y-2 group">
+                        <label class="text-[0.65rem] uppercase tracking-[0.2em] text-brand-charcoal/60 group-focus-within:text-brand-gold transition-colors font-bold">Name</label>
+                        <input type="text" required class="w-full border-b border-brand-beige py-3 focus:outline-none focus:border-brand-gold bg-transparent transition-all font-serif text-xl placeholder-brand-beige/50" />
+                    </div>
+                    <div class="space-y-2 group">
+                        <label class="text-[0.65rem] uppercase tracking-[0.2em] text-brand-charcoal/60 group-focus-within:text-brand-gold transition-colors font-bold">Email</label>
+                        <input type="email" required class="w-full border-b border-brand-beige py-3 focus:outline-none focus:border-brand-gold bg-transparent transition-all font-serif text-xl placeholder-brand-beige/50" />
+                    </div>
+                </div>
+                <div class="space-y-2 group">
+                    <label class="text-[0.65rem] uppercase tracking-[0.2em] text-brand-charcoal/60 group-focus-within:text-brand-gold transition-colors font-bold">Phone</label>
+                    <input type="tel" class="w-full border-b border-brand-beige py-3 focus:outline-none focus:border-brand-gold bg-transparent transition-all font-serif text-xl placeholder-brand-beige/50" />
+                </div>
+                <div class="space-y-2 group">
+                    <label class="text-[0.65rem] uppercase tracking-[0.2em] text-brand-charcoal/60 group-focus-within:text-brand-gold transition-colors font-bold">Message</label>
+                    <textarea rows="3" required class="w-full border-b border-brand-beige py-3 focus:outline-none focus:border-brand-gold bg-transparent transition-all font-serif text-xl placeholder-brand-beige/50 resize-none"></textarea>
+                </div>
+                <div class="pt-8 text-center">
+                    <button type="submit" class="bg-brand-dark text-white px-12 py-4 uppercase tracking-[0.2em] text-xs font-bold hover:bg-brand-gold transition-all duration-300 shadow-xl hover:shadow-brand-gold/30 hover:-translate-y-1">Send Inquiry</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-32 pb-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-16 border-b border-white/10 pb-16 mb-12 relative z-10">
+            <div class="col-span-1 md:col-span-1">
+                <h3 class="font-serif text-3xl mb-8 tracking-wide">Cruffin Premium</h3>
+                <p class="text-white/40 text-sm font-light leading-relaxed">Elevating the everyday pastry into an extraordinary experience. Crafted with passion, served with elegance.</p>
+            </div>
+            <div>
+                <h4 class="text-[0.65rem] font-bold uppercase tracking-[0.2em] mb-8 text-brand-gold">Contact</h4>
+                <ul class="space-y-4 text-sm text-white/60 font-light">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors"><svg class="opacity-50" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> 123 Luxury Ave, Downtown</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors"><svg class="opacity-50" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +1 (555) 000-0000</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors"><svg class="opacity-50" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> concierge@cruffin.com</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-[0.65rem] font-bold uppercase tracking-[0.2em] mb-8 text-brand-gold">Hours</h4>
+                <ul class="space-y-4 text-sm text-white/60 font-light">
+                    <li class="flex justify-between border-b border-white/5 pb-2"><span>Mon - Fri</span> <span>07:00 - 19:00</span></li>
+                    <li class="flex justify-between border-b border-white/5 pb-2"><span>Sat</span> <span>08:00 - 20:00</span></li>
+                    <li class="flex justify-between border-b border-white/5 pb-2"><span>Sun</span> <span>08:00 - 16:00</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-[0.65rem] font-bold uppercase tracking-[0.2em] mb-8 text-brand-gold">Social</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-brand-gold hover:border-brand-gold hover:text-white text-white/60 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-brand-gold hover:border-brand-gold hover:text-white text-white/60 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-brand-gold hover:border-brand-gold hover:text-white text-white/60 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-white/20 text-[0.6rem] uppercase tracking-[0.2em] relative z-10">&copy; <span id="year"></span> Cruffin Premium. All rights reserved.</div>
+    </footer>
+
+    <!-- Chatbot Floating Button (Z-Index ensures top visibility) -->
+    <button id="chat-toggle" class="fixed bottom-8 right-8 z-[9999] p-4 bg-brand-gold text-white rounded-full shadow-2xl hover:bg-brand-brown hover:scale-105 transition-all duration-300 flex items-center justify-center group cursor-pointer" aria-label="Toggle chat">
+        <svg id="icon-open" class="group-hover:animate-bounce" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span id="badge" class="absolute top-0 right-0 w-3.5 h-3.5 bg-red-500 rounded-full animate-pulse border-2 border-brand-cream"></span>
+        <svg id="icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 18 12"/></svg>
+    </button>
+
+    <!-- Chatbot Window -->
+    <!-- Fixed width on desktop, full width consideration on mobile -->
+    <div id="chat-window" class="glass-effect fixed bottom-24 right-4 left-4 md:left-auto md:right-8 md:bottom-28 md:w-[380px] z-[9999] rounded-2xl shadow-2xl overflow-hidden border border-white/40 transition-all duration-300 transform origin-bottom-right opacity-0 scale-95 translate-y-4 pointer-events-none shadow-brand-gold/10 flex flex-col">
+        <!-- Chat Header -->
+        <div class="bg-brand-dark p-5 flex items-center justify-between text-brand-cream relative overflow-hidden flex-shrink-0">
+             <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+             <div class="flex items-center gap-4 relative z-10">
+                <div class="w-12 h-12 rounded-full bg-brand-gold flex items-center justify-center shadow-lg border-2 border-white/10">
+                    <svg class="text-brand-cream" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl tracking-wide">Soumya</h3>
+                    <p class="text-[0.65rem] uppercase tracking-widest text-brand-beige/80">Premium Concierge</p>
+                </div>
+            </div>
+            <button id="close-chat-window-btn" class="text-white/40 hover:text-white transition-colors p-1 rounded-full hover:bg-white/10 cursor-pointer">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-messages" class="h-[360px] overflow-y-auto p-5 bg-brand-cream/40 space-y-4 scroll-smooth">
+            <!-- Messages injected here -->
+        </div>
+
+        <!-- Quick Options -->
+        <div id="quick-options" class="px-5 pb-2 flex gap-2 overflow-x-auto no-scrollbar bg-brand-cream/40 min-h-[40px] items-center">
+             <!-- Injected by JS -->
+        </div>
+
+        <!-- Chat Input -->
+        <div class="p-5 bg-white/80 border-t border-brand-beige/30 backdrop-blur-sm mt-auto">
+            <div class="flex items-center gap-3 bg-brand-cream/50 rounded-full px-5 py-3 border border-brand-beige/50 focus-within:border-brand-gold focus-within:ring-1 focus-within:ring-brand-gold/30 transition-all shadow-inner">
+                <input type="text" id="chat-input" placeholder="Inquire about our menu..." class="flex-1 bg-transparent text-sm text-brand-charcoal outline-none placeholder-brand-charcoal/40 font-sans">
+                <button id="chat-send" class="p-2 rounded-full text-brand-gold hover:bg-brand-gold hover:text-white disabled:opacity-50 transition-colors cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+             <div class="text-center mt-3">
+                <p class="text-[0.6rem] text-brand-charcoal/30 uppercase tracking-[0.2em]">Powered by Cruffin AI</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Explicit Chat Toggle Logic Script -->
+    <script>
+        (function() {
+            let isChatOpen = false;
+            
+            function toggleChatUI() {
+                const chatWindow = document.getElementById('chat-window');
+                const iconOpen = document.getElementById('icon-open');
+                const iconClose = document.getElementById('icon-close');
+                const badge = document.getElementById('badge');
+                const chatInput = document.getElementById('chat-input');
+                
+                isChatOpen = !isChatOpen;
+                
+                if (isChatOpen) {
+                    // Open
+                    chatWindow.classList.remove('opacity-0', 'scale-95', 'translate-y-4', 'pointer-events-none');
+                    chatWindow.classList.add('opacity-100', 'scale-100', 'translate-y-0');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                    if (badge) badge.classList.add('hidden');
+                    if (chatInput) setTimeout(() => chatInput.focus(), 300);
+                } else {
+                    // Close
+                    chatWindow.classList.add('opacity-0', 'scale-95', 'translate-y-4', 'pointer-events-none');
+                    chatWindow.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const toggleBtn = document.getElementById('chat-toggle');
+                const closeBtn = document.getElementById('close-chat-window-btn');
+                
+                if(toggleBtn) toggleBtn.addEventListener('click', toggleChatUI);
+                if(closeBtn) closeBtn.addEventListener('click', toggleChatUI);
+            });
+        })();
+    </script>
+
+    <!-- Logic -->
+    <script src="chatbot.js"></script>
+</body>
+</html>
